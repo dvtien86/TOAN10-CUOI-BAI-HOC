@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHẦN 2 · HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN · ĐỀ 1 - Bài giảng</title>
+<style>:root{--m:#1E3A8A}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--n:#1C7378;margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:#1E1A1B;font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.luyen-tap{--n:#2C5D96}body.lam-bai{--n:#BA3A2C}body.trinh-chieu{--n:#8D3567}
+.khung{max-width:900px;margin:0 auto;padding:0 14px}
+.dau{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dau .khung{display:flex;align-items:center;gap:10px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.dau h1{font-size:1.02rem;margin:0;flex:1 1 12em;line-height:1.3}
+.ve{color:#fff;text-decoration:none;font-size:1.4rem;padding:2px 8px}
+#cong-cu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #E0A100;outline-offset:1px}
+#cong-cu button{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:4px 11px;font-size:.88rem;min-height:34px}
+#cong-cu button[aria-pressed=true]{background:#fff;color:var(--n)}
+.dongho{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem}
+.phan{font-size:1.05rem;margin:26px 0 8px;color:var(--n)}
+.cau{background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:12px 16px 14px;margin:12px 0;scroll-margin-top:80px}
+.cau header{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.so{font-weight:700;color:var(--n)}
+.muc{font-size:.76rem;border-radius:20px;padding:1px 10px;background:#eef;color:#334}
+.mN{background:#E3F4E6;color:#1D5A2A}.mH{background:#E3EEFB;color:#1E4B7E}.mV{background:#FDF0D8;color:#7A4B00}.mC{background:#FBE3E0;color:#8E261B}
+.hinh{display:block;text-align:center;margin:10px 0;overflow-x:auto}
+.hinh svg,.hinh img{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.p .hinh{margin:0}
+.kem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.kem>div:last-child{max-width:min(360px,44vw)}
+.giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
+.bang{border-collapse:collapse;margin:0 auto}.bang td{border:1px solid #9aa;padding:4px 10px;text-align:center}
+.rieng{list-style:none}
+.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,1fr)}.cot2{grid-template-columns:1fr 1fr}
+.p{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:inherit;border:1.5px solid #c9d3d6;border-radius:10px;padding:8px 12px;min-height:46px;min-width:0}
+.p>span{min-width:0;overflow-x:auto;overflow-y:hidden;flex:1}
+.p>b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f3;font-size:.88rem}
+.p.chon,.nut2 .chon{border-color:var(--n);background:color-mix(in srgb,var(--n) 12%,#fff)}.p.chon>b{background:var(--n);color:#fff}
+.dung{border-color:#217A3A!important;background:#E4F5E8!important;color:#124a22!important}.sai{border-color:#B3261E!important;background:#FBE5E3!important;color:#7c1711!important}
+.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow-x:auto;overflow-y:hidden}
+.nut2{display:flex;gap:6px;flex:none}.nut2 button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:8px;min-width:58px;min-height:40px}
+.ngan{margin-top:10px}.ngan input{width:9em;font-size:1.1rem;padding:6px 10px;border:1.5px solid #9fb0b4;border-radius:8px;text-align:center}
+.tl{width:100%;margin-top:10px;border:1.5px solid #9fb0b4;border-radius:8px;padding:8px}
+.cc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cc button,.nutto{border:1.5px solid var(--n);color:var(--n);background:#fff;border-radius:8px;padding:5px 13px;font-size:.92rem;min-height:38px}
+.cc .kt,.nutto{background:var(--n);color:#fff}
+.bao{margin:8px 0 0;font-weight:600}.bao:empty{display:none}
+.lg{margin-top:10px;padding:10px 14px;border-radius:10px;background:#F6F8F2;border:1px solid #d9e0cc;overflow-x:auto}
+.loi-hinh{color:#B3261E}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.bangso{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bangso button{min-width:40px;height:38px;border-radius:8px;border:1.5px solid #c9d3d6;background:#fff;color:inherit}.bangso .day{background:color-mix(in srgb,var(--n) 18%,#fff);border-color:var(--n)}.bangso .nay{outline:3px solid var(--n);outline-offset:1px}
+.bangso i{font-style:normal;align-self:center;font-weight:700;color:var(--n);margin:0 2px 0 6px}
+.dieu{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.the{background:#fff;border-radius:14px;padding:18px;margin:18px 0;border:1px solid #d5dfe1}.the h2{margin-top:0}.the label{display:block;margin:10px 0;font-weight:600}.the input{display:block;width:100%;padding:9px 12px;border:1.5px solid #9fb0b4;border-radius:8px;font-weight:400;margin-top:4px}
+.diem{font-size:2rem;font-weight:800;color:var(--n);margin:.2em 0}
+footer{text-align:center;color:#566;font-size:.9rem;padding:20px 14px 34px}
+/* trình chiếu */
+body.trinh-chieu{--co:1.5;overflow:hidden;background:#fff}
+.trinh-chieu footer,.trinh-chieu .phan{display:none}
+.trinh-chieu #than{max-width:none;padding:0 3vw;height:calc(100dvh - 60px);overflow:auto;position:relative}
+.trinh-chieu .dau .khung{max-width:none}
+.trinh-chieu .cau{display:none;border:0;border-radius:0;font-size:calc(17px*var(--co));padding:12px 0 70px;max-width:1500px;margin:0 auto}
+.trinh-chieu .cau.nay{display:block}
+.trinh-chieu .cc button,.trinh-chieu .muc{font-size:1rem}
+.trinh-chieu .cc{position:relative;z-index:6}
+.trinh-chieu .p>b{width:1.7em;height:1.7em}
+#ve{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}#ve.bat{pointer-events:auto;cursor:crosshair}
+@media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
+@media print{.dau,.cc,footer,.bangso,.dieu{display:none}.cau{break-inside:avoid;border:0}}
+/*giao-dien-xanh-dam*/
+body{background:#0B1F4A}
+.dau{background:#07163A;border-bottom:3px solid var(--n)}
+.phan{color:#fff}
+.bangso i{color:#fff}
+footer{color:#BFDBFE}
+body.trinh-chieu{background:#0B1F4A}
+.trinh-chieu .cau{background:#fff;border-radius:14px;padding:16px 20px 70px;margin-top:14px}
+.cau{overflow-x:auto}
+@media(max-width:640px){.bang td{padding:3px 5px;font-size:.84em}.p{font-size:.94em}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],vv:['\\overrightarrow{#1}',1],vec:['\\overrightarrow{#1}',1],wideparen:['\\overset{\\frown}{#1}',1],parallelogram:'\\unicode{x25B1}'}},
+chtml:{mtextInheritFont:true},options:{ignoreHtmlClass:'khong-toan',enableMenu:true}};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body class="bai-giang">
+<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>PHẦN 2 · HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN · ĐỀ 1</h1><div id="cong-cu"></div></div></header>
+<main class="khung" id="than">
+<h2 class="phan">PHẦN I. Trắc nghiệm nhiều lựa chọn</h2>
+<section class="cau" id="c1" data-n="1" data-loai="mc" data-da="B"><header><span class="so">Câu 1</span></header><div class="de">Trong các điểm sau đây, điểm nào thuộc miền nghiệm của hệ bất phương trình $\heva{&amp;x+3y-2\ge0\\&amp;2x+y+1\le0}$.</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(0;1)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(-1;1)$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(1;3)$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(-1;0)$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Trong các điểm sau đây, điểm nào thuộc miền nghiệm của hệ bất phương trình $\heva{&amp;x+3y-2\ge0\\&amp;2x+y+1\le0}$.
+\choice{$(0;1)$.}{\True $(-1;1)$.}{$(1;3)$.}{$(-1;0)$.}
+\loigiai{$(-1;1)$ cho $-1+3-2=0\ge0$ và $-2+1+1=0\le0$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $(-1;1)$ cho $-1+3-2=0\ge0$ và $-2+1+1=0\le0$.</div></section>
+<section class="cau" id="c2" data-n="2" data-loai="mc" data-da="C"><header><span class="so">Câu 2</span></header><div class="de">Cho miền gạch chéo như hình vẽ dưới đây<br><div class="giua">
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:12.13em" viewBox="0 0 132.82 150.15">
+<defs>
+<g>
+<g id="h22c3946645-glyph-0-0">
+<path d="M 3.3125 -2.984375 C 3.375 -3.25 3.59375 -4.15625 4.296875 -4.15625 C 4.34375 -4.15625 4.578125 -4.15625 4.78125 -4.03125 C 4.5 -3.984375 4.3125 -3.734375 4.3125 -3.5 C 4.3125 -3.34375 4.421875 -3.15625 4.6875 -3.15625 C 4.90625 -3.15625 5.21875 -3.328125 5.21875 -3.71875 C 5.21875 -4.234375 4.640625 -4.375 4.296875 -4.375 C 3.71875 -4.375 3.375 -3.859375 3.265625 -3.625 C 3.015625 -4.28125 2.484375 -4.375 2.1875 -4.375 C 1.15625 -4.375 0.59375 -3.09375 0.59375 -2.859375 C 0.59375 -2.75 0.6875 -2.75 0.71875 -2.75 C 0.796875 -2.75 0.828125 -2.78125 0.84375 -2.859375 C 1.171875 -3.90625 1.828125 -4.15625 2.171875 -4.15625 C 2.359375 -4.15625 2.703125 -4.078125 2.703125 -3.5 C 2.703125 -3.1875 2.53125 -2.53125 2.171875 -1.140625 C 2.015625 -0.53125 1.671875 -0.109375 1.234375 -0.109375 C 1.171875 -0.109375 0.9375 -0.109375 0.734375 -0.234375 C 0.984375 -0.28125 1.203125 -0.5 1.203125 -0.765625 C 1.203125 -1.046875 0.984375 -1.125 0.828125 -1.125 C 0.53125 -1.125 0.28125 -0.859375 0.28125 -0.546875 C 0.28125 -0.09375 0.78125 0.109375 1.21875 0.109375 C 1.875 0.109375 2.234375 -0.578125 2.265625 -0.640625 C 2.375 -0.28125 2.734375 0.109375 3.328125 0.109375 C 4.34375 0.109375 4.90625 -1.171875 4.90625 -1.421875 C 4.90625 -1.515625 4.828125 -1.515625 4.796875 -1.515625 C 4.703125 -1.515625 4.6875 -1.46875 4.671875 -1.40625 C 4.34375 -0.34375 3.671875 -0.109375 3.34375 -0.109375 C 2.96875 -0.109375 2.796875 -0.421875 2.796875 -0.765625 C 2.796875 -0.984375 2.859375 -1.203125 2.96875 -1.640625 Z M 3.3125 -2.984375 "/>
+</g>
+<g id="h22c3946645-glyph-0-1">
+<path d="M 4.8125 -3.78125 C 4.859375 -3.90625 4.859375 -3.9375 4.859375 -4 C 4.859375 -4.1875 4.71875 -4.265625 4.5625 -4.265625 C 4.46875 -4.265625 4.3125 -4.203125 4.21875 -4.0625 C 4.203125 -4.015625 4.125 -3.703125 4.078125 -3.53125 C 4.015625 -3.265625 3.9375 -3 3.890625 -2.734375 L 3.4375 -0.953125 C 3.390625 -0.796875 2.96875 -0.109375 2.3125 -0.109375 C 1.8125 -0.109375 1.703125 -0.546875 1.703125 -0.90625 C 1.703125 -1.359375 1.875 -1.984375 2.203125 -2.859375 C 2.375 -3.265625 2.40625 -3.375 2.40625 -3.5625 C 2.40625 -4.015625 2.09375 -4.375 1.59375 -4.375 C 0.65625 -4.375 0.28125 -2.9375 0.28125 -2.859375 C 0.28125 -2.75 0.390625 -2.75 0.40625 -2.75 C 0.5 -2.75 0.515625 -2.78125 0.5625 -2.9375 C 0.828125 -3.859375 1.234375 -4.15625 1.5625 -4.15625 C 1.640625 -4.15625 1.8125 -4.15625 1.8125 -3.84375 C 1.8125 -3.59375 1.71875 -3.34375 1.640625 -3.15625 C 1.25 -2.09375 1.0625 -1.53125 1.0625 -1.0625 C 1.0625 -0.1875 1.6875 0.109375 2.28125 0.109375 C 2.671875 0.109375 3 -0.0625 3.28125 -0.34375 C 3.15625 0.171875 3.03125 0.65625 2.640625 1.1875 C 2.375 1.53125 2 1.8125 1.546875 1.8125 C 1.40625 1.8125 0.953125 1.78125 0.796875 1.390625 C 0.953125 1.390625 1.078125 1.390625 1.21875 1.28125 C 1.3125 1.1875 1.421875 1.0625 1.421875 0.875 C 1.421875 0.5625 1.15625 0.53125 1.046875 0.53125 C 0.828125 0.53125 0.5 0.6875 0.5 1.171875 C 0.5 1.671875 0.9375 2.03125 1.546875 2.03125 C 2.5625 2.03125 3.59375 1.125 3.859375 0.015625 Z M 4.8125 -3.78125 "/>
+</g>
+<g id="h22c3946645-glyph-0-2">
+<path d="M 7.328125 -4.3125 C 7.328125 -5.90625 6.28125 -6.984375 4.796875 -6.984375 C 2.671875 -6.984375 0.484375 -4.734375 0.484375 -2.421875 C 0.484375 -0.78125 1.59375 0.21875 3.015625 0.21875 C 5.125 0.21875 7.328125 -1.953125 7.328125 -4.3125 Z M 3.078125 -0.046875 C 2.09375 -0.046875 1.40625 -0.84375 1.40625 -2.15625 C 1.40625 -2.578125 1.546875 -4.03125 2.3125 -5.1875 C 2.984375 -6.21875 3.96875 -6.734375 4.75 -6.734375 C 5.5625 -6.734375 6.453125 -6.1875 6.453125 -4.703125 C 6.453125 -4 6.1875 -2.453125 5.203125 -1.234375 C 4.71875 -0.625 3.90625 -0.046875 3.078125 -0.046875 Z M 3.078125 -0.046875 "/>
+</g>
+<g id="h22c3946645-glyph-0-3">
+<path d="M 5.109375 -6.765625 C 5.109375 -6.78125 5.109375 -6.875 4.984375 -6.875 C 4.828125 -6.875 3.890625 -6.78125 3.71875 -6.765625 C 3.640625 -6.75 3.59375 -6.703125 3.59375 -6.578125 C 3.59375 -6.453125 3.671875 -6.453125 3.828125 -6.453125 C 4.296875 -6.453125 4.3125 -6.390625 4.3125 -6.296875 L 4.296875 -6.09375 L 3.6875 -3.75 C 3.515625 -4.109375 3.234375 -4.375 2.78125 -4.375 C 1.625 -4.375 0.390625 -2.921875 0.390625 -1.46875 C 0.390625 -0.546875 0.9375 0.109375 1.71875 0.109375 C 1.90625 0.109375 2.40625 0.0625 3 -0.640625 C 3.078125 -0.21875 3.421875 0.109375 3.90625 0.109375 C 4.25 0.109375 4.484375 -0.125 4.640625 -0.4375 C 4.796875 -0.796875 4.9375 -1.390625 4.9375 -1.421875 C 4.9375 -1.515625 4.84375 -1.515625 4.8125 -1.515625 C 4.71875 -1.515625 4.703125 -1.46875 4.671875 -1.34375 C 4.5 -0.6875 4.328125 -0.109375 3.921875 -0.109375 C 3.65625 -0.109375 3.625 -0.359375 3.625 -0.5625 C 3.625 -0.796875 3.640625 -0.875 3.6875 -1.046875 Z M 3.046875 -1.171875 C 3 -1 3 -0.984375 2.859375 -0.8125 C 2.421875 -0.265625 2.015625 -0.109375 1.734375 -0.109375 C 1.234375 -0.109375 1.09375 -0.65625 1.09375 -1.046875 C 1.09375 -1.53125 1.421875 -2.75 1.640625 -3.203125 C 1.953125 -3.796875 2.390625 -4.15625 2.796875 -4.15625 C 3.4375 -4.15625 3.578125 -3.34375 3.578125 -3.28125 C 3.578125 -3.234375 3.5625 -3.171875 3.546875 -3.125 Z M 3.046875 -1.171875 "/>
+</g>
+<g id="h22c3946645-glyph-1-0">
+<path d="M 6.53125 -2.28125 C 6.703125 -2.28125 6.875 -2.28125 6.875 -2.484375 C 6.875 -2.671875 6.703125 -2.671875 6.53125 -2.671875 L 1.171875 -2.671875 C 1 -2.671875 0.828125 -2.671875 0.828125 -2.484375 C 0.828125 -2.28125 1 -2.28125 1.171875 -2.28125 Z M 6.53125 -2.28125 "/>
+</g>
+<g id="h22c3946645-glyph-2-0">
+<path d="M 2.90625 -6.34375 C 2.90625 -6.578125 2.90625 -6.59375 2.6875 -6.59375 C 2.078125 -5.96875 1.203125 -5.96875 0.875 -5.96875 L 0.875 -5.65625 C 1.078125 -5.65625 1.671875 -5.65625 2.171875 -5.90625 L 2.171875 -0.78125 C 2.171875 -0.421875 2.15625 -0.3125 1.265625 -0.3125 L 0.9375 -0.3125 L 0.9375 0 C 1.28125 -0.03125 2.15625 -0.03125 2.546875 -0.03125 C 2.9375 -0.03125 3.796875 -0.03125 4.15625 0 L 4.15625 -0.3125 L 3.828125 -0.3125 C 2.9375 -0.3125 2.90625 -0.421875 2.90625 -0.78125 Z M 2.90625 -6.34375 "/>
+</g>
+<g id="h22c3946645-glyph-2-1">
+<path d="M 2.875 -3.484375 C 3.6875 -3.75 4.265625 -4.453125 4.265625 -5.234375 C 4.265625 -6.046875 3.390625 -6.59375 2.4375 -6.59375 C 1.4375 -6.59375 0.6875 -6 0.6875 -5.25 C 0.6875 -4.921875 0.90625 -4.734375 1.1875 -4.734375 C 1.5 -4.734375 1.6875 -4.953125 1.6875 -5.234375 C 1.6875 -5.734375 1.234375 -5.734375 1.078125 -5.734375 C 1.390625 -6.21875 2.046875 -6.34375 2.390625 -6.34375 C 2.796875 -6.34375 3.34375 -6.125 3.34375 -5.234375 C 3.34375 -5.125 3.328125 -4.546875 3.078125 -4.109375 C 2.78125 -3.640625 2.4375 -3.609375 2.1875 -3.59375 C 2.109375 -3.59375 1.875 -3.5625 1.796875 -3.5625 C 1.71875 -3.5625 1.65625 -3.546875 1.65625 -3.453125 C 1.65625 -3.34375 1.71875 -3.34375 1.890625 -3.34375 L 2.328125 -3.34375 C 3.140625 -3.34375 3.5 -2.671875 3.5 -1.6875 C 3.5 -0.34375 2.828125 -0.0625 2.390625 -0.0625 C 1.96875 -0.0625 1.21875 -0.234375 0.875 -0.8125 C 1.21875 -0.765625 1.53125 -0.984375 1.53125 -1.359375 C 1.53125 -1.71875 1.265625 -1.90625 0.96875 -1.90625 C 0.734375 -1.90625 0.421875 -1.765625 0.421875 -1.34375 C 0.421875 -0.4375 1.34375 0.21875 2.421875 0.21875 C 3.625 0.21875 4.53125 -0.6875 4.53125 -1.6875 C 4.53125 -2.5 3.90625 -3.28125 2.875 -3.484375 Z M 2.875 -3.484375 "/>
+</g>
+<g id="h22c3946645-glyph-3-0">
+<path d="M 2.328125 -4.40625 C 2.328125 -4.59375 2.3125 -4.609375 2.109375 -4.609375 C 1.671875 -4.171875 1.046875 -4.15625 0.75 -4.15625 L 0.75 -3.90625 C 0.921875 -3.90625 1.375 -3.90625 1.765625 -4.109375 L 1.765625 -0.5625 C 1.765625 -0.34375 1.765625 -0.25 1.0625 -0.25 L 0.8125 -0.25 L 0.8125 0 C 0.921875 0 1.78125 -0.03125 2.046875 -0.03125 C 2.25 -0.03125 3.125 0 3.28125 0 L 3.28125 -0.25 L 3.015625 -0.25 C 2.328125 -0.25 2.328125 -0.34375 2.328125 -0.5625 Z M 2.328125 -4.40625 "/>
+</g>
+<g id="h22c3946645-glyph-3-1">
+<path d="M 3.5 -1.265625 L 3.265625 -1.265625 C 3.25 -1.109375 3.171875 -0.703125 3.09375 -0.625 C 3.03125 -0.59375 2.5 -0.59375 2.40625 -0.59375 L 1.125 -0.59375 C 1.859375 -1.234375 2.09375 -1.421875 2.515625 -1.75 C 3.03125 -2.171875 3.5 -2.59375 3.5 -3.25 C 3.5 -4.09375 2.765625 -4.609375 1.875 -4.609375 C 1.015625 -4.609375 0.4375 -4 0.4375 -3.359375 C 0.4375 -3.015625 0.734375 -2.96875 0.8125 -2.96875 C 0.96875 -2.96875 1.171875 -3.09375 1.171875 -3.34375 C 1.171875 -3.46875 1.125 -3.71875 0.765625 -3.71875 C 0.984375 -4.203125 1.453125 -4.359375 1.78125 -4.359375 C 2.46875 -4.359375 2.828125 -3.8125 2.828125 -3.25 C 2.828125 -2.65625 2.40625 -2.171875 2.171875 -1.921875 L 0.5 -0.265625 C 0.4375 -0.203125 0.4375 -0.1875 0.4375 0 L 3.296875 0 Z M 3.5 -1.265625 "/>
+</g>
+<g id="h22c3946645-glyph-3-2">
+<path d="M 1.890625 -2.3125 C 2.4375 -2.3125 2.828125 -1.9375 2.828125 -1.203125 C 2.828125 -0.34375 2.328125 -0.078125 1.921875 -0.078125 C 1.640625 -0.078125 1.03125 -0.15625 0.75 -0.5625 C 1.0625 -0.578125 1.140625 -0.8125 1.140625 -0.953125 C 1.140625 -1.171875 0.984375 -1.34375 0.765625 -1.34375 C 0.5625 -1.34375 0.375 -1.21875 0.375 -0.9375 C 0.375 -0.28125 1.09375 0.140625 1.9375 0.140625 C 2.90625 0.140625 3.5625 -0.5 3.5625 -1.203125 C 3.5625 -1.734375 3.125 -2.28125 2.359375 -2.4375 C 3.09375 -2.703125 3.34375 -3.21875 3.34375 -3.65625 C 3.34375 -4.203125 2.71875 -4.609375 1.953125 -4.609375 C 1.171875 -4.609375 0.59375 -4.234375 0.59375 -3.671875 C 0.59375 -3.4375 0.75 -3.3125 0.953125 -3.3125 C 1.171875 -3.3125 1.296875 -3.46875 1.296875 -3.65625 C 1.296875 -3.859375 1.171875 -4.015625 0.953125 -4.03125 C 1.1875 -4.328125 1.671875 -4.40625 1.921875 -4.40625 C 2.234375 -4.40625 2.671875 -4.25 2.671875 -3.65625 C 2.671875 -3.359375 2.578125 -3.03125 2.40625 -2.828125 C 2.171875 -2.5625 1.984375 -2.546875 1.625 -2.53125 C 1.453125 -2.515625 1.4375 -2.515625 1.40625 -2.5 C 1.390625 -2.5 1.34375 -2.484375 1.34375 -2.421875 C 1.34375 -2.3125 1.40625 -2.3125 1.515625 -2.3125 Z M 1.890625 -2.3125 "/>
+</g>
+</g>
+<clipPath id="h22c3946645-clip-0">
+<path clip-rule="nonzero" d="M 0.285156 43 L 130 43 L 130 122 L 0.285156 122 Z M 0.285156 43 "/>
+</clipPath>
+<clipPath id="h22c3946645-clip-1">
+<path clip-rule="nonzero" d="M 4 0 L 65 0 L 65 149.304688 L 4 149.304688 Z M 4 0 "/>
+</clipPath>
+</defs>
+<path fill-rule="nonzero" fill="rgb(81.999207%, 81.999207%, 100%)" fill-opacity="1" d="M 22.621094 102.8125 L 70.539062 78.851562 L 46.582031 30.933594 Z M 22.621094 102.8125 "/>
+<path fill="none" stroke-width="0.79701" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -38.55352 91.56077 L 14.455814 -14.457899 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+<g clip-path="url(#h22c3946645-clip-0)">
+<path fill="none" stroke-width="0.79701" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -62.646172 -7.229711 L 48.18867 48.191639 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+</g>
+<g clip-path="url(#h22c3946645-clip-1)">
+<path fill="none" stroke-width="0.79701" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -55.417984 -43.370653 L -16.865027 93.968856 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+</g>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -67.466274 -0.00152214 L 51.017091 -0.00152214 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 123.25 102.8125 L 120.078125 101.226562 L 121.269531 102.8125 L 120.078125 104.394531 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-0" x="120.419253" y="110.576028"/>
+</g>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.000562854 -43.370653 L -0.000562854 91.977176 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 70.539062 9.371094 L 68.953125 12.539062 L 70.539062 11.351562 L 72.125 12.539062 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-1" x="61.826945" y="10.539337"/>
+</g>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M -24.093215 -0.00152214 L -24.093215 72.284291 L -0.000562854 72.284291 " transform="matrix(0.994371, 0, 0, -0.994371, 70.539622, 102.810986)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-2" x="59.207772" y="113.080849"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-1-0" x="40.251086" y="112.695033"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-2-0" x="47.956466" y="112.695033"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-2-1" x="74.039808" y="34.124819"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-3" x="19.103801" y="19.254003"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-3-0" x="24.260608" y="20.739593"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-3" x="106.470219" y="49.906479"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-3-1" x="111.627026" y="51.392069"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-0-3" x="7.124615" y="141.447266"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h22c3946645-glyph-3-2" x="12.281422" y="142.932856"/>
+</g>
+</svg>
+</span>
+</div><br>Miền trên đây biểu diễn tập nghiệm của hệ bất phương trình nào?</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\heva{&amp;2x+y&gt;1\\&amp;-x+2y&lt;2\\&amp;3x-y&gt;6}$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\heva{&amp;2x+y&lt;1\\&amp;-x+2y&lt;2\\&amp;3x-y&gt;-6}$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\heva{&amp;2x+y&lt;1\\&amp;-x+2y&gt;2\\&amp;3x-y&gt;-6}$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\heva{&amp;2x+y&gt;1\\&amp;x-2y&lt;2\\&amp;3x-y&gt;6}$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Cho miền gạch chéo như hình vẽ dưới đây
+
+\begin{center}
+\begin{tikzpicture}[&gt;=stealth,scale=0.85]
+\fill[fill=blue!18] (-2,0)--(0,1)--(-1,3)--cycle;
+\draw[thick](-1.6,3.8)--(0.6,-0.6);
+\draw[thick](-2.6,-0.3)--(2,2);
+\draw[thick](-2.3,-1.8)--(-0.7,3.9);
+\draw[-&gt;](-2.8,0)--(2.2,0) node[below]{$x$};
+\draw[-&gt;](0,-1.8)--(0,3.9) node[left]{$y$};
+\draw[dashed](-1,0)--(-1,3)--(0,3);
+\node[below left] at (0,0){$O$};\node[below] at (-1,0){$-1$};\node[right] at (0,3){$3$};
+\node[left] at (-1.6,3.6){$d_1$};\node[above] at (1.7,2){$d_2$};\node[left] at (-2.1,-1.5){$d_3$};
+\end{tikzpicture}
+\end{center}
+
+Miền trên đây biểu diễn tập nghiệm của hệ bất phương trình nào?
+\choice{$\heva{&amp;2x+y&gt;1\\&amp;-x+2y&lt;2\\&amp;3x-y&gt;6}$.}{$\heva{&amp;2x+y&lt;1\\&amp;-x+2y&lt;2\\&amp;3x-y&gt;-6}$.}{\True $\heva{&amp;2x+y&lt;1\\&amp;-x+2y&gt;2\\&amp;3x-y&gt;-6}$.}{$\heva{&amp;2x+y&gt;1\\&amp;x-2y&lt;2\\&amp;3x-y&gt;6}$.}
+\loigiai{Ba bờ là $2x+y=1$, $-x+2y=2$, $3x-y=-6$; điểm trong miền gạch, chẳng hạn $(-1;1)$, thỏa hệ ở phương án C.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ba bờ là $2x+y=1$, $-x+2y=2$, $3x-y=-6$; điểm trong miền gạch, chẳng hạn $(-1;1)$, thỏa hệ ở phương án C.</div></section>
+<section class="cau" id="c3" data-n="3" data-loai="mc" data-da="A"><header><span class="so">Câu 3</span></header><div class="de">Miền nghiệm của hệ bất phương trình $\heva{&amp;x-y&gt;0\\&amp;x-3y\le-3\\&amp;x+y&gt;5}$ <b>không</b> chứa điểm nào sau đây?</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$A(3;2)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$B(6;3)$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$C(6;4)$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$D(5;4)$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Miền nghiệm của hệ bất phương trình $\heva{&amp;x-y&gt;0\\&amp;x-3y\le-3\\&amp;x+y&gt;5}$ \textbf{không} chứa điểm nào sau đây?
+\choice{\True $A(3;2)$.}{$B(6;3)$.}{$C(6;4)$.}{$D(5;4)$.}
+\loigiai{$A$ cho $x+y=5$, không thỏa $x+y&gt;5$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $A$ cho $x+y=5$, không thỏa $x+y&gt;5$.</div></section>
+<section class="cau" id="c4" data-n="4" data-loai="mc" data-da="C"><header><span class="so">Câu 4</span></header><div class="de">Miền nghiệm của hệ bất phương trình $\heva{&amp;3-y&lt;0\\&amp;2x-3y+1&gt;0}$ chứa điểm nào sau đây?</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(3;4)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(4;3)$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(7;4)$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(4;4)$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Miền nghiệm của hệ bất phương trình $\heva{&amp;3-y&lt;0\\&amp;2x-3y+1&gt;0}$ chứa điểm nào sau đây?
+\choice{$(3;4)$.}{$(4;3)$.}{\True $(7;4)$.}{$(4;4)$.}
+\loigiai{$(7;4)$ cho $y&gt;3$ và $14-12+1=3&gt;0$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $(7;4)$ cho $y&gt;3$ và $14-12+1=3&gt;0$.</div></section>
+<section class="cau" id="c5" data-n="5" data-loai="mc" data-da="B"><header><span class="so">Câu 5</span></header><div class="de">Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ: $\heva{&amp;y-2x\le2\\&amp;2y-x\ge4\\&amp;x+5\le5}$ là:</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\min F=1$ khi $x=2,y=3$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\min F=2$ khi $x=0,y=2$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\min F=3$ khi $x=1,y=4$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>Không tồn tại giá trị nhỏ nhất của $F$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ: $\heva{&amp;y-2x\le2\\&amp;2y-x\ge4\\&amp;x+5\le5}$ là:
+\choice{$\min F=1$ khi $x=2,y=3$.}{\True $\min F=2$ khi $x=0,y=2$.}{$\min F=3$ khi $x=1,y=4$.}{Không tồn tại giá trị nhỏ nhất của $F$.}
+\loigiai{Hai bất phương trình đầu cho $x\ge0$, cùng $x\le0$ nên $x=0$, rồi $y=2$; miền chỉ gồm điểm $(0;2)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Hai bất phương trình đầu cho $x\ge0$, cùng $x\le0$ nên $x=0$, rồi $y=2$; miền chỉ gồm điểm $(0;2)$.</div></section>
+<section class="cau" id="c6" data-n="6" data-loai="mc" data-da="A"><header><span class="so">Câu 6</span></header><div class="de">Biểu thức $F=y-x$ đạt giá trị nhỏ nhất với điều kiện $\heva{&amp;-2x+y\le-2\\&amp;x-2y\le2\\&amp;x+y\le5\\&amp;x\ge0}$ tại điểm $S(x;y)$ có tọa độ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(4;1)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(3;1)$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(2;1)$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(1;1)$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Biểu thức $F=y-x$ đạt giá trị nhỏ nhất với điều kiện $\heva{&amp;-2x+y\le-2\\&amp;x-2y\le2\\&amp;x+y\le5\\&amp;x\ge0}$ tại điểm $S(x;y)$ có tọa độ là
+\choice{\True $(4;1)$.}{$(3;1)$.}{$(2;1)$.}{$(1;1)$.}
+\loigiai{Miền nghiệm là tam giác có các đỉnh $\left(\dfrac23;-\dfrac23\right)$, $(4;1)$, $\left(\dfrac73;\dfrac83\right)$; $F=y-x$ tương ứng $-\dfrac43,-3,\dfrac13$ nên nhỏ nhất tại $(4;1)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Miền nghiệm là tam giác có các đỉnh $\left(\dfrac23;-\dfrac23\right)$, $(4;1)$, $\left(\dfrac73;\dfrac83\right)$; $F=y-x$ tương ứng $-\dfrac43,-3,\dfrac13$ nên nhỏ nhất tại $(4;1)$.</div></section>
+<section class="cau" id="c7" data-n="7" data-loai="mc" data-da="B"><header><span class="so">Câu 7</span></header><div class="de">Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ $\heva{&amp;y-2x\le2\\&amp;2y-x\ge4\\&amp;x+5\le5}$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\min F=1$ khi $x=2,y=3$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\min F=2$ khi $x=0,y=2$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\min F=3$ khi $x=1,y=4$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\min F=0$ khi $x=0,y=0$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ $\heva{&amp;y-2x\le2\\&amp;2y-x\ge4\\&amp;x+5\le5}$ là
+\choice{$\min F=1$ khi $x=2,y=3$.}{\True $\min F=2$ khi $x=0,y=2$.}{$\min F=3$ khi $x=1,y=4$.}{$\min F=0$ khi $x=0,y=0$.}
+\loigiai{Như câu 5, miền chỉ gồm điểm $(0;2)$ nên $\min F=2$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Như câu 5, miền chỉ gồm điểm $(0;2)$ nên $\min F=2$.</div></section>
+<section class="cau" id="c8" data-n="8" data-loai="mc" data-da="C"><header><span class="so">Câu 8</span></header><div class="de">Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ $\heva{&amp;2x+y\le2\\&amp;x-y\le2\\&amp;5x+y\ge-4}$ là</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\min F=-3$ khi $x=1,y=-2$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\min F=0$ khi $x=0,y=0$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\min F=-2$ khi $x=\dfrac43,y=-\dfrac23$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\min F=8$ khi $x=-2,y=6$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ $\heva{&amp;2x+y\le2\\&amp;x-y\le2\\&amp;5x+y\ge-4}$ là
+\choice{$\min F=-3$ khi $x=1,y=-2$.}{$\min F=0$ khi $x=0,y=0$.}{\True $\min F=-2$ khi $x=\dfrac43,y=-\dfrac23$.}{$\min F=8$ khi $x=-2,y=6$.}
+\loigiai{$x-y\le2$ cho $F=y-x\ge-2$; dấu bằng tại giao của $2x+y=2$ và $x-y=2$, tức $\left(\dfrac43;-\dfrac23\right)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $x-y\le2$ cho $F=y-x\ge-2$; dấu bằng tại giao của $2x+y=2$ và $x-y=2$, tức $\left(\dfrac43;-\dfrac23\right)$.</div></section>
+<section class="cau" id="c9" data-n="9" data-loai="mc" data-da="B"><header><span class="so">Câu 9</span></header><div class="de">Cho hệ bất phương trình $\heva{&amp;x-y\le2\\&amp;3x+5y\le15\\&amp;x\ge0\\&amp;y\ge0}$. Khẳng định nào sau đây là khẳng định sai?</div><div class="pa cot1" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>Trên mặt phẳng tọa độ $Oxy$, biểu diễn miền nghiệm của hệ bất phương trình đã cho là miền tứ giác $ABCO$ kể cả các cạnh với $A(0;3)$, $B\left(\dfrac{25}{8};\dfrac98\right)$, $C(2;0)$ và $O(0;0)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>Đường thẳng $\Delta:x+y=m$ có giao điểm với tứ giác $ABCO$ kể cả khi $-1\le m\le\dfrac{17}{4}$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>Giá trị lớn nhất của biểu thức $x+y$, với $x$ và $y$ thỏa mãn hệ bất phương trình đã cho là $\dfrac{17}{4}$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>Giá trị nhỏ nhất của biểu thức $x+y$, với $x$ và $y$ thỏa mãn hệ bất phương trình đã cho là 0.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Cho hệ bất phương trình $\heva{&amp;x-y\le2\\&amp;3x+5y\le15\\&amp;x\ge0\\&amp;y\ge0}$. Khẳng định nào sau đây là khẳng định sai?
+\choice{Trên mặt phẳng tọa độ $Oxy$, biểu diễn miền nghiệm của hệ bất phương trình đã cho là miền tứ giác $ABCO$ kể cả các cạnh với $A(0;3)$, $B\left(\dfrac{25}{8};\dfrac98\right)$, $C(2;0)$ và $O(0;0)$.}{\True Đường thẳng $\Delta:x+y=m$ có giao điểm với tứ giác $ABCO$ kể cả khi $-1\le m\le\dfrac{17}{4}$.}{Giá trị lớn nhất của biểu thức $x+y$, với $x$ và $y$ thỏa mãn hệ bất phương trình đã cho là $\dfrac{17}{4}$.}{Giá trị nhỏ nhất của biểu thức $x+y$, với $x$ và $y$ thỏa mãn hệ bất phương trình đã cho là 0.}
+\loigiai{$x+y$ nhận giá trị từ 0 đến $\dfrac{17}{4}$ trên tứ giác, nên $\Delta$ cắt tứ giác khi $0\le m\le\dfrac{17}{4}$, không phải từ $-1$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $x+y$ nhận giá trị từ 0 đến $\dfrac{17}{4}$ trên tứ giác, nên $\Delta$ cắt tứ giác khi $0\le m\le\dfrac{17}{4}$, không phải từ $-1$.</div></section>
+<section class="cau" id="c10" data-n="10" data-loai="mc" data-da="C"><header><span class="so">Câu 10</span></header><div class="de">Giá trị lớn nhất của biểu thức $F(x;y)=x+2y$ với điều kiện $\heva{&amp;0\le y\le4\\&amp;x\ge0\\&amp;x-y-1\le0\\&amp;x+2y-10\le0}$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$6$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$8$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$10$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$12$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Giá trị lớn nhất của biểu thức $F(x;y)=x+2y$ với điều kiện $\heva{&amp;0\le y\le4\\&amp;x\ge0\\&amp;x-y-1\le0\\&amp;x+2y-10\le0}$ là
+\choice{$6$.}{$8$.}{\True $10$.}{$12$.}
+\loigiai{$F=x+2y\le10$ và đạt 10 tại $(2;4)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $F=x+2y\le10$ và đạt 10 tại $(2;4)$.</div></section>
+<section class="cau" id="c11" data-n="11" data-loai="mc" data-da="B"><header><span class="so">Câu 11</span></header><div class="de">Biểu thức $L=y-x$, với $x$ và $y$ thỏa mãn hệ bất phương trình $\heva{&amp;2x+3y-6\le0\\&amp;x\ge0\\&amp;2x-3y-1\le0}$, đạt giá trị lớn nhất là $a$ và đạt giá trị nhỏ nhất là $b$. Hãy chọn kết quả đúng trong các kết quả sau</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$a=\dfrac{25}{8}$ và $b=-2$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$a=2$ và $b=-\dfrac{11}{12}$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$a=3$ và $b=0$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$a=3$ và $b=\dfrac{-9}{8}$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Biểu thức $L=y-x$, với $x$ và $y$ thỏa mãn hệ bất phương trình $\heva{&amp;2x+3y-6\le0\\&amp;x\ge0\\&amp;2x-3y-1\le0}$, đạt giá trị lớn nhất là $a$ và đạt giá trị nhỏ nhất là $b$. Hãy chọn kết quả đúng trong các kết quả sau
+\choice{$a=\dfrac{25}{8}$ và $b=-2$.}{\True $a=2$ và $b=-\dfrac{11}{12}$.}{$a=3$ và $b=0$.}{$a=3$ và $b=\dfrac{-9}{8}$.}
+\loigiai{Các đỉnh của miền nghiệm là $(0;2)$, $\left(0;-\dfrac13\right)$, $\left(\dfrac74;\dfrac56\right)$; giá trị $L$ tương ứng $2,-\dfrac13,-\dfrac{11}{12}$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Các đỉnh của miền nghiệm là $(0;2)$, $\left(0;-\dfrac13\right)$, $\left(\dfrac74;\dfrac56\right)$; giá trị $L$ tương ứng $2,-\dfrac13,-\dfrac{11}{12}$.</div></section>
+<section class="cau" id="c12" data-n="12" data-loai="mc" data-da="C"><header><span class="so">Câu 12</span></header><div class="de">Trong một cuộc thi pha chế, hai đội $A,B$ được sử dụng tối đa 24 g hương liệu, 9 lít nước và 210 g đường để pha chế nước cam và nước táo. Để pha chế 1 lít nước cam cần 30 g đường, 1 lít nước và 1 g hương liệu; pha chế 1 lít nước táo cần 10 g đường, 1 lít nước và 4 g hương liệu. Mỗi lít nước cam nhận được 60 điểm thưởng, mỗi lít nước táo nhận được 80 điểm thưởng. Đội $A$ pha chế được $a$ lít nước cam và $b$ lít nước táo và dành được điểm thưởng cao nhất. Hiệu số $a-b$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$1$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$3$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$-1$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$-6$.</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Trong một cuộc thi pha chế, hai đội $A,B$ được sử dụng tối đa 24 g hương liệu, 9 lít nước và 210 g đường để pha chế nước cam và nước táo. Để pha chế 1 lít nước cam cần 30 g đường, 1 lít nước và 1 g hương liệu; pha chế 1 lít nước táo cần 10 g đường, 1 lít nước và 4 g hương liệu. Mỗi lít nước cam nhận được 60 điểm thưởng, mỗi lít nước táo nhận được 80 điểm thưởng. Đội $A$ pha chế được $a$ lít nước cam và $b$ lít nước táo và dành được điểm thưởng cao nhất. Hiệu số $a-b$ là
+\choice{$1$.}{$3$.}{\True $-1$.}{$-6$.}
+\loigiai{Điều kiện $a+4b\le24$, $a+b\le9$, $3a+b\le21$; điểm $60a+80b$ lớn nhất tại $(a;b)=(4;5)$ nên $a-b=-1$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện $a+4b\le24$, $a+b\le9$, $3a+b\le21$; điểm $60a+80b$ lớn nhất tại $(a;b)=(4;5)$ nên $a-b=-1$.</div></section>
+<h2 class="phan">PHẦN II. Trắc nghiệm đúng/sai</h2>
+<section class="cau" id="c13" data-n="13" data-loai="tf" data-da="SDDS"><header><span class="so">Câu 1</span></header><div class="de">Xét tính đúng, sai của các mệnh đề sau</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> $\heva{&amp;x+\sqrt{y}&gt;3\\&amp;x^2-y\ge-2}$ là hệ bất phương trình bậc nhất hai ẩn.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> $\heva{&amp;x&gt;5\\&amp;y&lt;-2\\&amp;x+y\ge100}$ là hệ bất phương trình bậc nhất hai ẩn.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> $\heva{&amp;3^5x-\sqrt{20}y&gt;7\\&amp;x+y\le100}$ là hệ bất phương trình bậc nhất hai ẩn.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> $\heva{&amp;x+y+z&lt;10\\&amp;x+y&lt;5\\&amp;2x+3y\ge20}$ là hệ bất phương trình bậc nhất hai ẩn.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Xét tính đúng, sai của các mệnh đề sau
+\choiceTF{$\heva{&amp;x+\sqrt{y}&gt;3\\&amp;x^2-y\ge-2}$ là hệ bất phương trình bậc nhất hai ẩn.}{\True $\heva{&amp;x&gt;5\\&amp;y&lt;-2\\&amp;x+y\ge100}$ là hệ bất phương trình bậc nhất hai ẩn.}{\True $\heva{&amp;3^5x-\sqrt{20}y&gt;7\\&amp;x+y\le100}$ là hệ bất phương trình bậc nhất hai ẩn.}{$\heva{&amp;x+y+z&lt;10\\&amp;x+y&lt;5\\&amp;2x+3y\ge20}$ là hệ bất phương trình bậc nhất hai ẩn.}
+\loigiai{Ý a chứa $\sqrt{y},x^2$; ý d chứa ba ẩn $x,y,z$; các ý b, c đều bậc nhất hai ẩn.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ý a chứa $\sqrt{y},x^2$; ý d chứa ba ẩn $x,y,z$; các ý b, c đều bậc nhất hai ẩn.</div></section>
+<section class="cau" id="c14" data-n="14" data-loai="tf" data-da="DDDS"><header><span class="so">Câu 2</span></header><div class="de">Xét tính đúng, sai của các mệnh đề sau?</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> $(3;-1)$ là một nghiệm của hệ bất phương trình $\heva{&amp;x+5y&lt;5\\&amp;-3x-y\le7}$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> $(3;-1)$ không là một nghiệm của hệ bất phương trình $\heva{&amp;x&gt;5\\&amp;y&lt;4\\&amp;x+y\le10}$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> $(3;-1)$ không là một nghiệm của hệ bất phương trình $\heva{&amp;-x+5y&gt;1\\&amp;3x+y&gt;5}$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> $(0;0)$ là một nghiệm của hệ bất phương trình $\heva{&amp;2x+y&gt;3\\&amp;-x+3y\le5\\&amp;3x-y\ge7}$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Xét tính đúng, sai của các mệnh đề sau?
+\choiceTF{\True $(3;-1)$ là một nghiệm của hệ bất phương trình $\heva{&amp;x+5y&lt;5\\&amp;-3x-y\le7}$.}{\True $(3;-1)$ không là một nghiệm của hệ bất phương trình $\heva{&amp;x&gt;5\\&amp;y&lt;4\\&amp;x+y\le10}$.}{\True $(3;-1)$ không là một nghiệm của hệ bất phương trình $\heva{&amp;-x+5y&gt;1\\&amp;3x+y&gt;5}$.}{$(0;0)$ là một nghiệm của hệ bất phương trình $\heva{&amp;2x+y&gt;3\\&amp;-x+3y\le5\\&amp;3x-y\ge7}$.}
+\loigiai{Thay điểm vào từng hệ: ý a thỏa cả hai, ý b vi phạm $x&gt;5$, ý c vi phạm $-x+5y&gt;1$, ý d vi phạm $2x+y&gt;3$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Thay điểm vào từng hệ: ý a thỏa cả hai, ý b vi phạm $x&gt;5$, ý c vi phạm $-x+5y&gt;1$, ý d vi phạm $2x+y&gt;3$.</div></section>
+<section class="cau" id="c15" data-n="15" data-loai="tf" data-da="DSSD"><header><span class="so">Câu 3</span></header><div class="de">Bác Minh có kế hoạch đầu tư không quá 240 triệu đồng vào hai khoản $X$ và khoản $Y$. Để đạt được lợi nhuận thì khoản $Y$ phải đầu tư ít nhất 40 triệu đồng và số tiền đầu tư cho khoản $X$ phải ít nhất gấp ba lần số tiền cho khoản $Y$. Khi đó:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Gọi $x,y$ (đơn vị: triệu đồng) tiền bác Minh đầu tư vào kho ta có hệ bất phương trình $\heva{&amp;x+y\le240\\&amp;y\ge40\\&amp;x\ge3y}$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho là một tứ giác.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Điểm $C(200;40)$ không thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Điểm $A(180;60)$ là điểm có tung độ lớn nhất thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Bác Minh có kế hoạch đầu tư không quá 240 triệu đồng vào hai khoản $X$ và khoản $Y$. Để đạt được lợi nhuận thì khoản $Y$ phải đầu tư ít nhất 40 triệu đồng và số tiền đầu tư cho khoản $X$ phải ít nhất gấp ba lần số tiền cho khoản $Y$. Khi đó:
+\choiceTF{\True Gọi $x,y$ (đơn vị: triệu đồng) tiền bác Minh đầu tư vào kho ta có hệ bất phương trình $\heva{&amp;x+y\le240\\&amp;y\ge40\\&amp;x\ge3y}$.}{Miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho là một tứ giác.}{Điểm $C(200;40)$ không thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho.}{\True Điểm $A(180;60)$ là điểm có tung độ lớn nhất thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho.}
+\loigiai{Miền nghiệm là tam giác $(120;40),(200;40),(180;60)$ nên ý b sai, $C$ thuộc miền và tung độ lớn nhất là 60 tại $A$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Miền nghiệm là tam giác $(120;40),(200;40),(180;60)$ nên ý b sai, $C$ thuộc miền và tung độ lớn nhất là 60 tại $A$.</div></section>
+<section class="cau" id="c16" data-n="16" data-loai="tf" data-da="SDSD"><header><span class="so">Câu 4</span></header><div class="de">Cho hệ bất phương trình: $\heva{&amp;3x+2y\ge9\\&amp;x-2y\le3\\&amp;x+y\le6\\&amp;x\ge1}\quad(\text{I})$. Khi đó:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Miền nghiệm của hệ bất phương trình là miền tam giác.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> $(3;2)$ là một nghiệm của hệ bất phương trình.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> $x=1,y=3$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị lớn nhất.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> $x=1,y=5$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị nhỏ nhất.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Cho hệ bất phương trình: $\heva{&amp;3x+2y\ge9\\&amp;x-2y\le3\\&amp;x+y\le6\\&amp;x\ge1}\quad(\text{I})$. Khi đó:
+\choiceTF{Miền nghiệm của hệ bất phương trình là miền tam giác.}{\True $(3;2)$ là một nghiệm của hệ bất phương trình.}{$x=1,y=3$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị lớn nhất.}{\True $x=1,y=5$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị nhỏ nhất.}
+\loigiai{Miền nghiệm là tứ giác $(1;3),(1;5),(5;1),(3;0)$; $F$ tại các đỉnh là $0,-2,14,9$ nên nhỏ nhất tại $(1;5)$, lớn nhất tại $(5;1)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Miền nghiệm là tứ giác $(1;3),(1;5),(5;1),(3;0)$; $F$ tại các đỉnh là $0,-2,14,9$ nên nhỏ nhất tại $(1;5)$, lớn nhất tại $(5;1)$.</div></section>
+<h2 class="phan">PHẦN III. Trả lời ngắn</h2>
+<section class="cau" id="c17" data-n="17" data-loai="sa" data-da="11"><header><span class="so">Câu 1</span></header><div class="de">Cho hệ bất phương trình: $\heva{&amp;x+y\ge5\\&amp;x-2y\le2\\&amp;y\le3}\quad(\text{II})$. Giá trị của tham số $m\ge a$ để bất phương trình $2x-5y+m\ge0$ nghiệm đúng với mọi cặp số $(x;y)$ thỏa mãn hệ bất phương trình (II). Tìm $a$</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 1"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Cho hệ bất phương trình: $\heva{&amp;x+y\ge5\\&amp;x-2y\le2\\&amp;y\le3}\quad(\text{II})$. Giá trị của tham số $m\ge a$ để bất phương trình $2x-5y+m\ge0$ nghiệm đúng với mọi cặp số $(x;y)$ thỏa mãn hệ bất phương trình (II). Tìm $a$
+\shortans{$11$}
+\loigiai{Miền nghiệm là tam giác $(4;1),(2;3),(8;3)$; $2x-5y$ nhỏ nhất bằng $-11$ tại $(2;3)$ nên $m\ge11$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Miền nghiệm là tam giác $(4;1),(2;3),(8;3)$; $2x-5y$ nhỏ nhất bằng $-11$ tại $(2;3)$ nên $m\ge11$.</div></section>
+<section class="cau" id="c18" data-n="18" data-loai="sa" data-da="9"><header><span class="so">Câu 2</span></header><div class="de">Trong một cuộc thi pha chế đồ uống gồm hai loại là $A$ và $B$, mỗi đội chơi được sử dụng tối đa 24 g hương liệu, 9 cốc nước lọc và 210 g đường. Để pha chế 1 cốc đồ uống loại $A$ cần 1 cốc nước lọc, 30 g đường và 1 g hương liệu. Để pha chế 1 cốc đồ uống loại $B$ cần 1 cốc nước lọc, 10 g đường và 4 g hương liệu. Mỗi cốc đồ uống loại $A$ nhận được 6 điểm thưởng, mỗi cốc đồ uống loại $B$ nhận được 8 điểm thưởng. Để đạt được số điểm thưởng cao nhất, đội chơi cần pha chế $x$ cốc đồ uống loại $A$, $y$ cốc đồ uống loại $B$. Tính $x+y$</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 2"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Trong một cuộc thi pha chế đồ uống gồm hai loại là $A$ và $B$, mỗi đội chơi được sử dụng tối đa 24 g hương liệu, 9 cốc nước lọc và 210 g đường. Để pha chế 1 cốc đồ uống loại $A$ cần 1 cốc nước lọc, 30 g đường và 1 g hương liệu. Để pha chế 1 cốc đồ uống loại $B$ cần 1 cốc nước lọc, 10 g đường và 4 g hương liệu. Mỗi cốc đồ uống loại $A$ nhận được 6 điểm thưởng, mỗi cốc đồ uống loại $B$ nhận được 8 điểm thưởng. Để đạt được số điểm thưởng cao nhất, đội chơi cần pha chế $x$ cốc đồ uống loại $A$, $y$ cốc đồ uống loại $B$. Tính $x+y$
+\shortans{$9$}
+\loigiai{Như câu 12 với điểm thưởng chia 10, tối ưu tại $x=4,y=5$ nên $x+y=9$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Như câu 12 với điểm thưởng chia 10, tối ưu tại $x=4,y=5$ nên $x+y=9$.</div></section>
+<section class="cau" id="c19" data-n="19" data-loai="sa" data-da="1,3"><header><span class="so">Câu 3</span></header><div class="de">Một gia đình cần ít nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi ki-lô-gam thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi ki-lô-gam thịt lợn (heo) chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất là 1,6 kg thịt bò và 1,1 kg thịt lợn; giá 1 kg thịt bò là $200\,000$ đồng, 1 kg thịt lợn là $160\,000$ đồng. Gia đình đó cần mua $x$ kg thịt bò và $y$ kg thịt lợn để đảm bảo cung cấp đủ lượng protein, lipit cho gia đình và có chi phí là ít nhất. Tính $a+b$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 3"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Một gia đình cần ít nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi ki-lô-gam thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi ki-lô-gam thịt lợn (heo) chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất là 1,6 kg thịt bò và 1,1 kg thịt lợn; giá 1 kg thịt bò là $200\,000$ đồng, 1 kg thịt lợn là $160\,000$ đồng. Gia đình đó cần mua $x$ kg thịt bò và $y$ kg thịt lợn để đảm bảo cung cấp đủ lượng protein, lipit cho gia đình và có chi phí là ít nhất. Tính $a+b$.
+\shortans{$1{,}3$}
+\loigiai{Chi phí $200x+160y$ (nghìn đồng) nhỏ nhất tại giao của $800x+600y=900$ và $200x+400y=400$, tức $x=0{,}6$, $y=0{,}7$; tổng hai lượng mua là $1{,}3$ kg.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Chi phí $200x+160y$ (nghìn đồng) nhỏ nhất tại giao của $800x+600y=900$ và $200x+400y=400$, tức $x=0{,}6$, $y=0{,}7$; tổng hai lượng mua là $1{,}3$ kg.</div></section>
+<section class="cau" id="c20" data-n="20" data-loai="sa" data-da="10"><header><span class="so">Câu 4</span></header><div class="de">Tìm GTLN của $f(x,y)=x+2y$ với điều kiện $\heva{&amp;0\le y\le4\quad(d_1)\\&amp;0\le x\quad(d_2)\\&amp;x-y-1\le0\quad(d_3)\\&amp;x+2y-10\le0\quad(d_4)}$</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 4"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Tìm GTLN của $f(x,y)=x+2y$ với điều kiện $\heva{&amp;0\le y\le4\quad(d_1)\\&amp;0\le x\quad(d_2)\\&amp;x-y-1\le0\quad(d_3)\\&amp;x+2y-10\le0\quad(d_4)}$
+\shortans{$10$}
+\loigiai{$f=x+2y\le10$ và đạt 10 tại $(2;4)$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $f=x+2y\le10$ và đạt 10 tại $(2;4)$.</div></section>
+<section class="cau" id="c21" data-n="21" data-loai="sa" data-da="26"><header><span class="so">Câu 5</span></header><div class="de">Cho biểu thức $T=3x-2y-4$ với $x$ và $y$ thỏa mãn hệ bất phương trình $\heva{&amp;x-y-1\le0\\&amp;x+4y+9\ge0\\&amp;x-2y+3\ge0}$. Biết $T$ đạt giá trị nhỏ nhất khi $x=x_0$ và $y=y_0$. Tính $x_0^2+y_0^2$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 5"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Cho biểu thức $T=3x-2y-4$ với $x$ và $y$ thỏa mãn hệ bất phương trình $\heva{&amp;x-y-1\le0\\&amp;x+4y+9\ge0\\&amp;x-2y+3\ge0}$. Biết $T$ đạt giá trị nhỏ nhất khi $x=x_0$ và $y=y_0$. Tính $x_0^2+y_0^2$.
+\shortans{$26$}
+\loigiai{Các đỉnh của miền nghiệm là $(-1;-2),(5;4),(-5;-1)$; $T$ tương ứng $-3,3,-17$ nên $(x_0;y_0)=(-5;-1)$ và $x_0^2+y_0^2=26$.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Các đỉnh của miền nghiệm là $(-1;-2),(5;4),(-5;-1)$; $T$ tương ứng $-3,3,-17$ nên $(x_0;y_0)=(-5;-1)$ và $x_0^2+y_0^2=26$.</div></section>
+<section class="cau" id="c22" data-n="22" data-loai="sa" data-da="3"><header><span class="so">Câu 6</span></header><div class="de">Trong mặt phẳng $Oxy$, cho tứ giác $ABCD$ có $A(-3;0)$; $B(0;2)$; $C(3;1)$; $D(3;-2)$. Tìm tất cả các giá trị nguyên của $m$ sao cho điểm $M(m;m-1)$ nằm trong hình tứ giác $ABCD$ kể cả 4 cạnh.<br><div class="giua">
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:18.83em" viewBox="0 0 206.23 180.99">
+<defs>
+<g>
+<g id="h636fda347e-glyph-0-0">
+<path d="M 3.3125 -3 C 3.375 -3.25 3.609375 -4.171875 4.296875 -4.171875 C 4.34375 -4.171875 4.578125 -4.171875 4.796875 -4.03125 C 4.515625 -3.984375 4.3125 -3.734375 4.3125 -3.5 C 4.3125 -3.34375 4.421875 -3.15625 4.6875 -3.15625 C 4.90625 -3.15625 5.234375 -3.328125 5.234375 -3.734375 C 5.234375 -4.25 4.640625 -4.390625 4.3125 -4.390625 C 3.734375 -4.390625 3.390625 -3.859375 3.265625 -3.625 C 3.015625 -4.28125 2.484375 -4.390625 2.1875 -4.390625 C 1.15625 -4.390625 0.59375 -3.109375 0.59375 -2.859375 C 0.59375 -2.765625 0.6875 -2.765625 0.71875 -2.765625 C 0.796875 -2.765625 0.828125 -2.78125 0.84375 -2.875 C 1.1875 -3.921875 1.828125 -4.171875 2.171875 -4.171875 C 2.359375 -4.171875 2.703125 -4.078125 2.703125 -3.5 C 2.703125 -3.1875 2.546875 -2.53125 2.171875 -1.140625 C 2.015625 -0.53125 1.671875 -0.109375 1.234375 -0.109375 C 1.171875 -0.109375 0.9375 -0.109375 0.734375 -0.234375 C 0.984375 -0.28125 1.203125 -0.5 1.203125 -0.78125 C 1.203125 -1.046875 0.984375 -1.125 0.828125 -1.125 C 0.53125 -1.125 0.28125 -0.859375 0.28125 -0.546875 C 0.28125 -0.09375 0.78125 0.109375 1.21875 0.109375 C 1.875 0.109375 2.234375 -0.578125 2.265625 -0.640625 C 2.375 -0.28125 2.734375 0.109375 3.328125 0.109375 C 4.359375 0.109375 4.921875 -1.171875 4.921875 -1.421875 C 4.921875 -1.515625 4.828125 -1.515625 4.796875 -1.515625 C 4.71875 -1.515625 4.6875 -1.484375 4.671875 -1.40625 C 4.34375 -0.34375 3.671875 -0.109375 3.359375 -0.109375 C 2.96875 -0.109375 2.8125 -0.421875 2.8125 -0.765625 C 2.8125 -0.984375 2.875 -1.203125 2.96875 -1.640625 Z M 3.3125 -3 "/>
+</g>
+<g id="h636fda347e-glyph-0-1">
+<path d="M 4.828125 -3.78125 C 4.859375 -3.921875 4.859375 -3.9375 4.859375 -4.015625 C 4.859375 -4.1875 4.71875 -4.28125 4.578125 -4.28125 C 4.46875 -4.28125 4.3125 -4.21875 4.234375 -4.0625 C 4.203125 -4.015625 4.125 -3.703125 4.09375 -3.53125 C 4.015625 -3.28125 3.953125 -3 3.890625 -2.734375 L 3.4375 -0.953125 C 3.40625 -0.796875 2.96875 -0.109375 2.328125 -0.109375 C 1.8125 -0.109375 1.703125 -0.546875 1.703125 -0.90625 C 1.703125 -1.375 1.875 -1.984375 2.21875 -2.859375 C 2.375 -3.265625 2.40625 -3.375 2.40625 -3.578125 C 2.40625 -4.015625 2.09375 -4.390625 1.59375 -4.390625 C 0.65625 -4.390625 0.28125 -2.953125 0.28125 -2.859375 C 0.28125 -2.765625 0.390625 -2.765625 0.40625 -2.765625 C 0.5 -2.765625 0.515625 -2.78125 0.5625 -2.9375 C 0.828125 -3.875 1.234375 -4.171875 1.5625 -4.171875 C 1.640625 -4.171875 1.8125 -4.171875 1.8125 -3.84375 C 1.8125 -3.609375 1.71875 -3.34375 1.640625 -3.15625 C 1.25 -2.109375 1.078125 -1.53125 1.078125 -1.078125 C 1.078125 -0.1875 1.703125 0.109375 2.28125 0.109375 C 2.671875 0.109375 3 -0.0625 3.28125 -0.34375 C 3.15625 0.171875 3.03125 0.671875 2.640625 1.1875 C 2.375 1.53125 2 1.8125 1.546875 1.8125 C 1.40625 1.8125 0.96875 1.78125 0.796875 1.40625 C 0.953125 1.40625 1.078125 1.40625 1.21875 1.28125 C 1.3125 1.1875 1.421875 1.0625 1.421875 0.875 C 1.421875 0.5625 1.15625 0.53125 1.046875 0.53125 C 0.828125 0.53125 0.5 0.6875 0.5 1.171875 C 0.5 1.671875 0.9375 2.03125 1.546875 2.03125 C 2.5625 2.03125 3.59375 1.125 3.875 0.015625 Z M 4.828125 -3.78125 "/>
+</g>
+<g id="h636fda347e-glyph-0-2">
+<path d="M 1.78125 -1.140625 C 1.375 -0.46875 0.984375 -0.34375 0.5625 -0.3125 C 0.4375 -0.296875 0.34375 -0.296875 0.34375 -0.109375 C 0.34375 -0.046875 0.390625 0 0.46875 0 C 0.75 0 1.046875 -0.03125 1.328125 -0.03125 C 1.65625 -0.03125 2 0 2.328125 0 C 2.375 0 2.515625 0 2.515625 -0.1875 C 2.515625 -0.296875 2.421875 -0.3125 2.34375 -0.3125 C 2.125 -0.328125 1.890625 -0.40625 1.890625 -0.65625 C 1.890625 -0.78125 1.9375 -0.890625 2.03125 -1.015625 L 2.78125 -2.296875 L 5.265625 -2.296875 C 5.28125 -2.078125 5.421875 -0.734375 5.421875 -0.640625 C 5.421875 -0.34375 4.90625 -0.3125 4.71875 -0.3125 C 4.578125 -0.3125 4.46875 -0.3125 4.46875 -0.109375 C 4.46875 0 4.59375 0 4.609375 0 C 5.015625 0 5.453125 -0.03125 5.859375 -0.03125 C 6.109375 -0.03125 6.734375 0 6.96875 0 C 7.03125 0 7.15625 0 7.15625 -0.203125 C 7.15625 -0.3125 7.046875 -0.3125 6.921875 -0.3125 C 6.3125 -0.3125 6.3125 -0.375 6.28125 -0.671875 L 5.671875 -6.859375 C 5.65625 -7.0625 5.65625 -7.109375 5.484375 -7.109375 C 5.328125 -7.109375 5.28125 -7.03125 5.234375 -6.9375 Z M 2.96875 -2.59375 L 4.921875 -5.875 L 5.234375 -2.59375 Z M 2.96875 -2.59375 "/>
+</g>
+<g id="h636fda347e-glyph-0-3">
+<path d="M 1.59375 -0.78125 C 1.484375 -0.390625 1.46875 -0.3125 0.6875 -0.3125 C 0.515625 -0.3125 0.421875 -0.3125 0.421875 -0.109375 C 0.421875 0 0.5 0 0.6875 0 L 4.234375 0 C 5.796875 0 6.96875 -1.171875 6.96875 -2.140625 C 6.96875 -2.859375 6.390625 -3.4375 5.421875 -3.546875 C 6.453125 -3.734375 7.5 -4.46875 7.5 -5.40625 C 7.5 -6.140625 6.84375 -6.78125 5.65625 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.578125 C 2.03125 -6.46875 2.125 -6.46875 2.3125 -6.46875 C 2.328125 -6.46875 2.515625 -6.46875 2.6875 -6.453125 C 2.875 -6.421875 2.953125 -6.421875 2.953125 -6.296875 C 2.953125 -6.25 2.953125 -6.21875 2.921875 -6.109375 Z M 3.078125 -3.625 L 3.703125 -6.09375 C 3.796875 -6.4375 3.8125 -6.46875 4.234375 -6.46875 L 5.515625 -6.46875 C 6.390625 -6.46875 6.59375 -5.890625 6.59375 -5.453125 C 6.59375 -4.578125 5.75 -3.625 4.53125 -3.625 Z M 2.640625 -0.3125 C 2.5 -0.3125 2.484375 -0.3125 2.421875 -0.3125 C 2.328125 -0.328125 2.296875 -0.34375 2.296875 -0.421875 C 2.296875 -0.453125 2.296875 -0.46875 2.34375 -0.640625 L 3.03125 -3.40625 L 4.90625 -3.40625 C 5.859375 -3.40625 6.046875 -2.671875 6.046875 -2.25 C 6.046875 -1.265625 5.15625 -0.3125 3.984375 -0.3125 Z M 2.640625 -0.3125 "/>
+</g>
+<g id="h636fda347e-glyph-0-4">
+<path d="M 7.546875 -6.890625 C 7.546875 -6.921875 7.515625 -7 7.4375 -7 C 7.40625 -7 7.390625 -6.984375 7.28125 -6.875 L 6.59375 -6.109375 C 6.5 -6.25 6.046875 -7 4.9375 -7 C 2.734375 -7 0.5 -4.796875 0.5 -2.5 C 0.5 -0.859375 1.671875 0.21875 3.1875 0.21875 C 4.046875 0.21875 4.796875 -0.171875 5.328125 -0.640625 C 6.25 -1.453125 6.421875 -2.34375 6.421875 -2.375 C 6.421875 -2.484375 6.3125 -2.484375 6.296875 -2.484375 C 6.234375 -2.484375 6.1875 -2.453125 6.171875 -2.375 C 6.078125 -2.09375 5.859375 -1.390625 5.171875 -0.8125 C 4.484375 -0.265625 3.859375 -0.09375 3.34375 -0.09375 C 2.453125 -0.09375 1.40625 -0.609375 1.40625 -2.15625 C 1.40625 -2.71875 1.609375 -4.328125 2.59375 -5.484375 C 3.203125 -6.1875 4.140625 -6.6875 5.015625 -6.6875 C 6.03125 -6.6875 6.625 -5.921875 6.625 -4.765625 C 6.625 -4.375 6.59375 -4.359375 6.59375 -4.265625 C 6.59375 -4.171875 6.703125 -4.171875 6.734375 -4.171875 C 6.859375 -4.171875 6.859375 -4.1875 6.921875 -4.359375 Z M 7.546875 -6.890625 "/>
+</g>
+<g id="h636fda347e-glyph-0-5">
+<path d="M 1.578125 -0.78125 C 1.484375 -0.390625 1.453125 -0.3125 0.671875 -0.3125 C 0.5 -0.3125 0.390625 -0.3125 0.390625 -0.125 C 0.390625 0 0.484375 0 0.671875 0 L 3.953125 0 C 6.015625 0 7.984375 -2.09375 7.984375 -4.265625 C 7.984375 -5.671875 7.140625 -6.78125 5.640625 -6.78125 L 2.3125 -6.78125 C 2.125 -6.78125 2.015625 -6.78125 2.015625 -6.59375 C 2.015625 -6.46875 2.109375 -6.46875 2.296875 -6.46875 C 2.4375 -6.46875 2.609375 -6.453125 2.734375 -6.453125 C 2.890625 -6.421875 2.953125 -6.40625 2.953125 -6.296875 C 2.953125 -6.25 2.9375 -6.21875 2.90625 -6.109375 Z M 3.71875 -6.09375 C 3.8125 -6.4375 3.828125 -6.46875 4.25 -6.46875 L 5.3125 -6.46875 C 6.296875 -6.46875 7.109375 -5.9375 7.109375 -4.640625 C 7.109375 -4.140625 6.921875 -2.515625 6.078125 -1.421875 C 5.78125 -1.0625 5 -0.3125 3.78125 -0.3125 L 2.65625 -0.3125 C 2.515625 -0.3125 2.5 -0.3125 2.4375 -0.3125 C 2.34375 -0.328125 2.3125 -0.34375 2.3125 -0.421875 C 2.3125 -0.453125 2.3125 -0.46875 2.359375 -0.640625 Z M 3.71875 -6.09375 "/>
+</g>
+<g id="h636fda347e-glyph-0-6">
+<path d="M 9.1875 -6.015625 C 9.28125 -6.375 9.296875 -6.46875 10.046875 -6.46875 C 10.265625 -6.46875 10.359375 -6.46875 10.359375 -6.671875 C 10.359375 -6.78125 10.265625 -6.78125 10.09375 -6.78125 L 8.78125 -6.78125 C 8.515625 -6.78125 8.515625 -6.78125 8.390625 -6.59375 L 4.765625 -0.9375 L 4 -6.546875 C 3.96875 -6.78125 3.953125 -6.78125 3.6875 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.59375 C 2.03125 -6.46875 2.125 -6.46875 2.328125 -6.46875 C 2.453125 -6.46875 2.625 -6.453125 2.75 -6.453125 C 2.90625 -6.421875 2.96875 -6.40625 2.96875 -6.296875 C 2.96875 -6.25 2.953125 -6.21875 2.921875 -6.109375 L 1.671875 -1.046875 C 1.5625 -0.65625 1.40625 -0.34375 0.59375 -0.3125 C 0.546875 -0.3125 0.421875 -0.296875 0.421875 -0.125 C 0.421875 -0.03125 0.46875 0 0.5625 0 C 0.875 0 1.21875 -0.03125 1.546875 -0.03125 C 1.890625 -0.03125 2.25 0 2.5625 0 C 2.625 0 2.75 0 2.75 -0.203125 C 2.75 -0.3125 2.640625 -0.3125 2.5625 -0.3125 C 2 -0.3125 1.890625 -0.515625 1.890625 -0.75 C 1.890625 -0.8125 1.90625 -0.859375 1.9375 -0.96875 L 3.28125 -6.375 L 3.296875 -6.375 L 4.140625 -0.234375 C 4.171875 -0.109375 4.171875 0 4.296875 0 C 4.40625 0 4.46875 -0.109375 4.515625 -0.171875 L 8.515625 -6.453125 L 8.53125 -6.453125 L 7.109375 -0.78125 C 7.015625 -0.390625 7 -0.3125 6.21875 -0.3125 C 6.046875 -0.3125 5.9375 -0.3125 5.9375 -0.125 C 5.9375 0 6.046875 0 6.078125 0 C 6.359375 0 7.03125 -0.03125 7.3125 -0.03125 C 7.71875 -0.03125 8.140625 0 8.546875 0 C 8.609375 0 8.734375 0 8.734375 -0.203125 C 8.734375 -0.3125 8.65625 -0.3125 8.46875 -0.3125 C 8.09375 -0.3125 7.8125 -0.3125 7.8125 -0.484375 C 7.8125 -0.53125 7.8125 -0.546875 7.875 -0.71875 Z M 9.1875 -6.015625 "/>
+</g>
+<g id="h636fda347e-glyph-0-7">
+<path d="M 7.34375 -4.328125 C 7.34375 -5.921875 6.296875 -7 4.8125 -7 C 2.671875 -7 0.484375 -4.75 0.484375 -2.4375 C 0.484375 -0.78125 1.59375 0.21875 3.03125 0.21875 C 5.125 0.21875 7.34375 -1.953125 7.34375 -4.328125 Z M 3.078125 -0.046875 C 2.109375 -0.046875 1.40625 -0.84375 1.40625 -2.15625 C 1.40625 -2.59375 1.546875 -4.03125 2.3125 -5.203125 C 3 -6.234375 3.96875 -6.75 4.75 -6.75 C 5.5625 -6.75 6.453125 -6.1875 6.453125 -4.71875 C 6.453125 -4 6.1875 -2.453125 5.203125 -1.234375 C 4.734375 -0.625 3.921875 -0.046875 3.078125 -0.046875 Z M 3.078125 -0.046875 "/>
+</g>
+</g>
+</defs>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -96.944361 -0.00170404 L 94.953054 -0.00170404 " transform="matrix(0.99628, 0, 0, -0.99628, 99.759528, 96.138927)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 196.34375 96.140625 L 193.167969 94.550781 L 194.359375 96.140625 L 193.167969 97.726562 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-0" x="193.508498" y="103.918879"/>
+</g>
+<path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00172222 -81.637404 L -0.00172222 84.747139 " transform="matrix(0.99628, 0, 0, -0.99628, 99.759528, 96.138927)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 99.757812 9.722656 L 98.171875 12.898438 L 99.757812 11.707031 L 101.347656 12.898438 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-1" x="91.030121" y="10.893209"/>
+</g>
+<path fill="none" stroke-width="0.79701" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -76.536416 -0.00170404 L -0.00172222 51.024039 L 76.536893 25.511168 L 76.536893 -51.023527 Z M -76.536416 -0.00170404 " transform="matrix(0.99628, 0, 0, -0.99628, 99.759528, 96.138927)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 25.296875 96.140625 C 25.296875 95.152344 24.496094 94.351562 23.507812 94.351562 C 22.523438 94.351562 21.722656 95.152344 21.722656 96.140625 C 21.722656 97.125 22.523438 97.925781 23.507812 97.925781 C 24.496094 97.925781 25.296875 97.125 25.296875 96.140625 Z M 25.296875 96.140625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 101.546875 45.304688 C 101.546875 44.316406 100.746094 43.519531 99.757812 43.519531 C 98.773438 43.519531 97.972656 44.316406 97.972656 45.304688 C 97.972656 46.292969 98.773438 47.089844 99.757812 47.089844 C 100.746094 47.089844 101.546875 46.292969 101.546875 45.304688 Z M 101.546875 45.304688 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 177.796875 70.722656 C 177.796875 69.734375 176.996094 68.933594 176.011719 68.933594 C 175.023438 68.933594 174.222656 69.734375 174.222656 70.722656 C 174.222656 71.707031 175.023438 72.507812 176.011719 72.507812 C 176.996094 72.507812 177.796875 71.707031 177.796875 70.722656 Z M 177.796875 70.722656 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 177.796875 146.972656 C 177.796875 145.984375 176.996094 145.1875 176.011719 145.1875 C 175.023438 145.1875 174.222656 145.984375 174.222656 146.972656 C 174.222656 147.960938 175.023438 148.757812 176.011719 148.757812 C 176.996094 148.757812 177.796875 147.960938 177.796875 146.972656 Z M 177.796875 146.972656 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 134.589844 89.785156 C 134.589844 88.796875 133.789062 88 132.800781 88 C 131.816406 88 131.015625 88.796875 131.015625 89.785156 C 131.015625 90.769531 131.816406 91.570312 132.800781 91.570312 C 133.789062 91.570312 134.589844 90.769531 134.589844 89.785156 Z M 134.589844 89.785156 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 49.996094 96.140625 C 49.996094 95.546875 49.515625 95.066406 48.925781 95.066406 C 48.332031 95.066406 47.851562 95.546875 47.851562 96.140625 C 47.851562 96.730469 48.332031 97.210938 48.925781 97.210938 C 49.515625 97.210938 49.996094 96.730469 49.996094 96.140625 Z M 49.996094 96.140625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 75.414062 96.140625 C 75.414062 95.546875 74.933594 95.066406 74.34375 95.066406 C 73.75 95.066406 73.269531 95.546875 73.269531 96.140625 C 73.269531 96.730469 73.75 97.210938 74.34375 97.210938 C 74.933594 97.210938 75.414062 96.730469 75.414062 96.140625 Z M 75.414062 96.140625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 126.25 96.140625 C 126.25 95.546875 125.769531 95.066406 125.175781 95.066406 C 124.585938 95.066406 124.105469 95.546875 124.105469 96.140625 C 124.105469 96.730469 124.585938 97.210938 125.175781 97.210938 C 125.769531 97.210938 126.25 96.730469 126.25 96.140625 Z M 126.25 96.140625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 151.664062 96.140625 C 151.664062 95.546875 151.1875 95.066406 150.59375 95.066406 C 150 95.066406 149.523438 95.546875 149.523438 96.140625 C 149.523438 96.730469 150 97.210938 150.59375 97.210938 C 151.1875 97.210938 151.664062 96.730469 151.664062 96.140625 Z M 151.664062 96.140625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 100.832031 172.390625 C 100.832031 171.796875 100.351562 171.316406 99.757812 171.316406 C 99.167969 171.316406 98.6875 171.796875 98.6875 172.390625 C 98.6875 172.980469 99.167969 173.460938 99.757812 173.460938 C 100.351562 173.460938 100.832031 172.980469 100.832031 172.390625 Z M 100.832031 172.390625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 100.832031 146.972656 C 100.832031 146.382812 100.351562 145.902344 99.757812 145.902344 C 99.167969 145.902344 98.6875 146.382812 98.6875 146.972656 C 98.6875 147.566406 99.167969 148.046875 99.757812 148.046875 C 100.351562 148.046875 100.832031 147.566406 100.832031 146.972656 Z M 100.832031 146.972656 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 100.832031 121.554688 C 100.832031 120.964844 100.351562 120.484375 99.757812 120.484375 C 99.167969 120.484375 98.6875 120.964844 98.6875 121.554688 C 98.6875 122.148438 99.167969 122.628906 99.757812 122.628906 C 100.351562 122.628906 100.832031 122.148438 100.832031 121.554688 Z M 100.832031 121.554688 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 100.832031 70.722656 C 100.832031 70.128906 100.351562 69.648438 99.757812 69.648438 C 99.167969 69.648438 98.6875 70.128906 98.6875 70.722656 C 98.6875 71.3125 99.167969 71.792969 99.757812 71.792969 C 100.351562 71.792969 100.832031 71.3125 100.832031 70.722656 Z M 100.832031 70.722656 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 100.832031 19.886719 C 100.832031 19.296875 100.351562 18.816406 99.757812 18.816406 C 99.167969 18.816406 98.6875 19.296875 98.6875 19.886719 C 98.6875 20.480469 99.167969 20.960938 99.757812 20.960938 C 100.351562 20.960938 100.832031 20.480469 100.832031 19.886719 Z M 100.832031 19.886719 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-2" x="19.786125" y="92.632021"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-3" x="88.226589" y="48.696064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-4" x="172.1084" y="67.214921"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-5" x="171.763687" y="157.26271"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-6" x="136.308067" y="93.17599"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#h636fda347e-glyph-0-7" x="88.405919" y="106.428509"/>
+</g>
+</svg>
+</span>
+</div></div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button><button type="button" class="tex" data-tex="Trong mặt phẳng $Oxy$, cho tứ giác $ABCD$ có $A(-3;0)$; $B(0;2)$; $C(3;1)$; $D(3;-2)$. Tìm tất cả các giá trị nguyên của $m$ sao cho điểm $M(m;m-1)$ nằm trong hình tứ giác $ABCD$ kể cả 4 cạnh.
+
+\begin{center}
+\begin{tikzpicture}[&gt;=stealth,scale=0.9]
+\draw[-&gt;](-3.8,0)--(3.8,0) node[below]{$x$};
+\draw[-&gt;](0,-3.2)--(0,3.4) node[left]{$y$};
+\draw[thick](-3,0)--(0,2)--(3,1)--(3,-2)--cycle;
+\foreach \p in {(-3,0),(0,2),(3,1),(3,-2),(1.3,0.25)} \fill \p circle (2pt);
+\foreach \x in {-2,-1,1,2} \fill (\x,0) circle (1.2pt);
+\foreach \y in {-3,-2,-1,1,3} \fill (0,\y) circle (1.2pt);
+\node[above] at (-3,0){$A$};\node[left] at (0,2){$B$};\node[above] at (3,1){$C$};\node[below] at (3,-2){$D$};
+\node[right] at (1.3,0.25){$M$};\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{center}
+\shortans{$3$}
+\loigiai{$M$ nằm trên $y=x-1$; điều kiện trong tứ giác cho $0\le m\le\dfrac94$, nên $m\in\{0;1;2\}$, có 3 giá trị nguyên.}">Chép mã LaTeX</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $M$ nằm trên $y=x-1$; điều kiện trong tứ giác cho $0\le m\le\dfrac94$, nên $m\in\{0;1;2\}$, có 3 giá trị nguyên.</div></section>
+</main>
+<footer></footer>
+<script id="du-lieu" type="application/json">{"ban": "bai-giang", "ma": "t10-p02-b02-de1", "ten": "PHẦN 2 · HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN · ĐỀ 1", "phut": 45, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('du-lieu').textContent),than=document.getElementById('than'),cc=document.getElementById('cong-cu');
+var CAU=[].slice.call(document.querySelectorAll('.cau'));
+var KHOA='de-toan:'+location.pathname+':'+D.ma+':'+D.ban;
+function doc(){try{return JSON.parse(localStorage.getItem(KHOA)||'null')}catch(e){return null}}
+function ghi(o){try{localStorage.setItem(KHOA,JSON.stringify(o))}catch(e){}}
+function tao(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function nut(x,f,cha,c){var b=tao('button',c,x);b.type='button';b.addEventListener('click',f);(cha||cc).append(b);return b}
+function so(v){return String(v).replace(/\s/g,'').replace('−','-').replace(',','.')}
+function bang(a,b){a=so(a);b=so(b);if(a==='')return false;return a===b||(!isNaN(a)&&!isNaN(b)&&Math.abs(a-b)<1e-9)}
+/* đọc / đặt câu trả lời của một câu */
+function lay(c){var l=c.dataset.loai,x;
+  if(l==='mc'){x=c.querySelector('.p.chon');return x?x.dataset.k:''}
+  if(l==='tf')return [].map.call(c.querySelectorAll('.y'),function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
+  x=c.querySelector('input,textarea');return x?x.value.trim():''}
+function dat(c,v){var l=c.dataset.loai;if(!v)return;
+  if(l==='mc'){var p=c.querySelector('.p[data-k="'+v+'"]');if(p)p.classList.add('chon')}
+  else if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
+  else c.querySelector('input,textarea').value=v}
+function daLam(c){var v=lay(c);return c.dataset.loai==='tf'?/[DS]/.test(v):v!==''}
+function diemCau(l,v,k){
+  if(l==='mc')return v===k?.25:0;
+  if(l==='sa')return bang(v,k)?.5:0;
+  if(l==='tf'){var n=0;for(var i=0;i<4;i++)n+=v[i]===k[i];return [0,.1,.25,.5,1][n]}
+  return 0}
+function chuDA(l,k){return l==='tf'?k.split('').map(function(x,i){return 'abcd'[i]+') '+(x==='D'?'Đúng':'Sai')}).join(' · '):k}
+/* tô đúng/sai; lo = lộ cả đáp án đúng */
+function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);
+  if(l==='mc')c.querySelectorAll('.p').forEach(function(p){p.classList.toggle('dung',p.dataset.k===k&&(lo||v===k));p.classList.toggle('sai',p.dataset.k===v&&v!==k)});
+  if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
+  if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
+function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
+function dungHet(c){var l=c.dataset.loai;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
+var khoa=false,saiKhiDoi=function(){};
+than.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;var c=b.closest('.cau');if(!c)return;
+  if(b.classList.contains('p')){
+    if(khoa||c.dataset.xong)return;
+    c.querySelectorAll('.p').forEach(function(x){x.classList.toggle('chon',x===b)});
+    if(D.ban!=='lam-bai')kiem(c);saiKhiDoi(c);
+  }else if(b.parentNode.classList.contains('nut2')){
+    if(khoa||c.dataset.xong)return;
+    boTo(c);b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('chon',x===b)});saiKhiDoi(c);
+  }else if(b.classList.contains('kt'))kiem(c);
+  else if(b.classList.contains('hd')){to(c,true);c.querySelector('.bao').textContent='Đáp án: '+chuDA(c.dataset.loai,c.dataset.da)}
+  else if(b.classList.contains('lgb'))moLG(c,c.querySelector('.lg').hidden);
+  else if(b.classList.contains('tex')){var t='\\begin{ex}'+b.dataset.tex+'\n\\end{ex}';
+    var ok=function(){b.textContent='Đã chép ✓';setTimeout(function(){b.textContent='Chép mã LaTeX'},1500)};
+    var tay=function(){var a=tao('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,tay);else tay()}
+});
+than.addEventListener('input',function(ev){var c=ev.target.closest('.cau');if(c){boTo(c);saiKhiDoi(c)}});
+than.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){var c=ev.target.closest('.cau');if(c&&c.dataset.da!==undefined&&D.ban!=='lam-bai')kiem(c)}});
+function moLG(c,mo){var g=c.querySelector('.lg'),b=c.querySelector('.lgb');if(!g)return;g.hidden=!mo;b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',mo)}
+function kiem(c){var bao=c.querySelector('.bao');
+  if(!daLam(c)||(c.dataset.loai==='tf'&&/-/.test(lay(c)))){bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+  var ok=dungHet(c);to(c,D.ban==='luyen-tap');
+  bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da):'✗ Chưa đúng, em thử lại.';
+  if(D.ban==='luyen-tap'){c.dataset.xong=ok?'dung':'sai';moLG(c,true)}
+  saiKhiDoi(c)}
+/* ===== Bài giảng ===== */
+function baiGiang(){
+  var het=nut('Hiện tất cả lời giải',function(){var mo=het.getAttribute('aria-pressed')!=='true';het.setAttribute('aria-pressed',mo);het.textContent=mo?'Ẩn tất cả lời giải':'Hiện tất cả lời giải';CAU.forEach(function(c){moLG(c,mo)})});
+  than.prepend(bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}));
+}
+function bangSo(f){var d=tao('nav','bangso'),truoc='';d.setAttribute('aria-label','Danh sách câu');var p=0;
+  CAU.forEach(function(c){if(c.dataset.loai!==truoc){truoc=c.dataset.loai;p++;d.append(tao('i','',['','I','II','III','IV','V','VI'][p]))}
+    var b=nut(c.querySelector('.so').textContent.replace('Câu ',''),function(){f(c)},d);b.dataset.c=c.dataset.n;b.setAttribute('aria-label','Phần '+p+' câu '+b.textContent)});
+  return d}
+function nutSo(c){return than.querySelector('.bangso [data-c="'+c.dataset.n+'"]')}
+/* ===== Luyện tập ===== */
+function luyenTap(){
+  var st=doc()||{i:0,v:{},x:{}},bs=bangSo(function(c){den(CAU.indexOf(c))}),dem=tao('span');
+  than.prepend(bs);cc.append(dem);
+  nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
+  document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
+  var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
+  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input');if(n)n.readOnly=true}});
+  var i=Math.min(st.i||0,CAU.length-1);
+  function cap(){var x=0,y=0;CAU.forEach(function(c){var b=nutSo(c),k=c.dataset.xong;b.classList.toggle('dung',k==='dung');b.classList.toggle('sai',k==='sai');b.classList.toggle('nay',CAU[i]===c);if(k){y++;x+=k==='dung'}});dem.textContent='Đúng '+x+'/'+y+' · đã làm '+y+'/'+CAU.length}
+  function luu(){st={i:i,v:{},x:{}};CAU.forEach(function(c){st.v[c.dataset.n]=lay(c);if(c.dataset.xong)st.x[c.dataset.n]=c.dataset.xong});ghi(st)}
+  function den(k){if(k<0||k>=CAU.length)return;i=k;CAU.forEach(function(c,j){c.hidden=j!==i});d.children[0].disabled=i===0;d.children[1].disabled=i===CAU.length-1;cap();luu()}
+  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input');if(n)n.readOnly=true}cap();luu()};
+  den(i)}
+/* ===== Làm bài ===== */
+function lamBai(){
+  var st=doc()||{},dh=tao('span','dongho'),gio;cc.append(dh);
+  var bs=bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}),kq=tao('div','the'),dau=tao('form','the'),nop;
+  kq.hidden=true;
+  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><button class="nutto">Bắt đầu làm bài</button>';
+  dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài.'+(D.gas?' Họ tên, lớp và bài làm được gửi về bảng điểm của giáo viên.':'');
+  than.prepend(dau,kq,bs);
+  nop=nut('Nộp bài',function(){var t=CAU.filter(function(c){return !daLam(c)}).length;
+    if(!nop.dataset.hoi){nop.dataset.hoi=1;nop.textContent=(t?'Còn '+t+' câu trống. ':'')+'Bấm lần nữa để nộp';setTimeout(function(){delete nop.dataset.hoi;nop.textContent='Nộp bài'},5000);return}
+    ketThuc()},than,'nutto');
+  function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
+  function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
+    dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
+  function chay(){hien(true);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
+  function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
+  saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
+  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;ghi(st);chay()});
+  function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
+  function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
+  function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
+    kq.append(tao('h2','','Kết quả của '+st.ten+' ('+st.lop+')'));
+    var f=function(x){return (Math.round(x*100)/100).toLocaleString('vi-VN')};
+    kq.append(tao('p','diem',f(o.diem)+' / '+f(o.tong)+' điểm'));
+    if(o.tong>0&&o.tong!==10)kq.append(tao('p','','Quy về thang 10: '+f(o.diem/o.tong*10)));
+    if(D.coTuLuan)kq.append(tao('p','','Chưa gồm phần tự luận, thầy cô chấm riêng.'));
+    CAU.forEach(function(c){var r=(o.cau||{})[c.dataset.n],b=nutSo(c);if(r===undefined)return;b.classList.remove('day');b.classList.add(r==='dung'?'dung':'sai');
+      if(c.dataset.da!==undefined)to(c,true);else if(c.dataset.loai==='mc'){var p=c.querySelector('.p.chon');if(p)p.classList.add(r==='dung'?'dung':'sai')}});
+    kq.scrollIntoView()}
+  function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  var dang=false;
+  function cham(){
+    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
+    if(dang)return;dang=true;cho('Đang gửi bài…');
+    /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
+    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
+  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+/* ===== Trình chiếu ===== */
+function trinhChieu(){
+  var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
+  var t=nut('◀',function(){den(i-1)});t.setAttribute('aria-label','Câu trước');cc.append(dem);
+  var s=nut('▶',function(){den(i+1)});s.setAttribute('aria-label','Câu sau');
+  nut('A−',function(){cỡ(-.15)});nut('A+',function(){cỡ(.15)});
+  var b=nut('Bút',function(){but=!but;b.setAttribute('aria-pressed',but);cv.classList.toggle('bat',but)});b.setAttribute('aria-pressed',false);
+  nut('Xóa nét',function(){net[i]=[];ve()});
+  var dhb=nut('Bấm giờ',function(){if(g){clearInterval(g);g=null;dhb.textContent='Bấm giờ';return}var h=Date.now()+12e4;g=setInterval(function f(){var c=Math.max(0,Math.ceil((h-Date.now())/1000));dhb.textContent=Math.floor(c/60)+':'+('0'+c%60).slice(-2);if(!c){clearInterval(g);g=null;dhb.textContent='Hết giờ'}},250)});
+  nut('Toàn màn hình',function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
+  function cỡ(d){co=Math.min(3,Math.max(.8,co+d));document.body.style.setProperty('--co',co);setTimeout(ve,60)}
+  function den(k){if(k<0||k>=CAU.length)return;CAU[i].classList.remove('nay');i=k;CAU[i].classList.add('nay');than.scrollTop=0;dem.textContent=(i+1)+'/'+CAU.length;ve()}
+  function ve(){var w=than.clientWidth,h=Math.max(than.clientHeight,CAU[i].offsetHeight+20),r=window.devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*r;cv.height=h*r;var x=cv.getContext('2d');x.scale(r,r);x.strokeStyle='#C62828';x.lineWidth=3;x.lineCap=x.lineJoin='round';(net[i]||[]).forEach(function(n){x.beginPath();n.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()})}
+  var dangVe=null;
+  cv.addEventListener('pointerdown',function(e){if(!but)return;cv.setPointerCapture(e.pointerId);dangVe=[[e.offsetX,e.offsetY]];(net[i]=net[i]||[]).push(dangVe)});
+  cv.addEventListener('pointermove',function(e){if(dangVe){dangVe.push([e.offsetX,e.offsetY]);ve()}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){dangVe=null})});
+  document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')den(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')den(i-1)});
+  window.addEventListener('resize',ve);than.addEventListener('click',function(){setTimeout(ve,30)});den(0)}
+({'bai-giang':baiGiang,'luyen-tap':luyenTap,'lam-bai':lamBai,'trinh-chieu':trinhChieu})[D.ban]();
+})();
+
+</script>
+</body>
+</html>
